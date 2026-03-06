@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Speed Battle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <h1>Typing Speed Battle</h1>
+
+    <section class="hud" aria-label="Game stats">
+      <p>Score: <span id="score">0</span></p>
+      <p>Lives: <span id="lives">3</span></p>
+      <p>Level: <span id="level">1</span></p>
+      <p>Combo: <span id="combo">0</span> (<span id="multiplier">x1</span>)</p>
+      <p>High Score: <span id="high-score">0</span></p>
+      <p>Wave: <span id="wave-state">Burst</span></p>
+    </section>
+
+    <section class="level-progress" aria-label="Level progress">
+      <div id="level-progress-fill" class="level-progress-fill"></div>
+      <span id="next-level-timer" class="level-progress-text">Next level in 15s</span>
+    </section>
+
+    <section class="toolbar" aria-label="Game controls">
+      <label for="difficulty">Mode</label>
+      <select id="difficulty">
+        <option value="easy">Easy</option>
+        <option value="normal" selected>Normal</option>
+        <option value="hard">Hard</option>
+      </select>
+      <button id="start-btn" type="button">Start</button>
+      <button id="pause-btn" type="button" disabled>Pause</button>
+      <button id="resume-btn" type="button" disabled>Resume</button>
+      <button id="restart-btn" type="button" hidden>Restart</button>
+    </section>
+
+    <section id="game-area" class="game-area" aria-label="Falling words area"></section>
+
+    <section class="controls">
+      <label for="word-input" class="sr-only">Type word</label>
+      <input
+        id="word-input"
+        type="text"
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
+        placeholder="Type a falling word"
+        disabled
+      >
+      <button id="submit-btn" type="button" disabled>Submit</button>
+    </section>
+
+    <p id="status-msg" class="status-msg">Press Start to begin.</p>
+    <p id="focus-warning" class="focus-warning" hidden>Game paused because the tab lost focus.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
